@@ -26,7 +26,13 @@ from urllib.parse import urljoin, urlsplit
 VERSION = "2.0.0"
 LATEST_RELEASE_API = "https://api.github.com/repos/temashev/spotify-ip-search/releases/latest"
 LATEST_RELEASE_URL = "https://github.com/temashev/spotify-ip-search/releases/latest"
+SOURCES_REMOTE_URL = "https://raw.githubusercontent.com/temashev/spotify-ip-search/main/sources.json"
 METADATA_PATH = "/metadata/4/track/3n3Ppam7vgaVa1iaRUc9Lp"
+SPEED_TEST_TARGETS = (
+    ("https://open.spotify.com/", 50_000),
+    ("https://i.scdn.co/image/ab67616d0000b273ff9ca10b55ce82ae553c8228", 10_000),
+)
+MIN_SPEED_KBPS = 30.0
 
 TARGETS = {
     # Базовые домены (веб-плеер, вход, API)
@@ -254,6 +260,155 @@ def public_ipv4(value):
     return None
 
 
+def app_dir():
+    if getattr(sys, "frozen", False):
+        return Path(sys.executable).resolve().parent
+    return Path(__file__).resolve().parent
+
+
+def _valid_ip_list(values):
+    if not isinstance(values, list):
+        return None
+    result = []
+    for value in values:
+        if isinstance(value, str) and (ip := public_ipv4(value)):
+            result.append(ip)
+    return tuple(dict.fromkeys(result))
+
+
+def _valid_endpoint_map(mapping):
+    if not isinstance(mapping, dict):
+        return None
+    cleaned = {}
+    for name, pair in mapping.items():
+        if not isinstance(name, str) or not isinstance(pair, (list, tuple)) or len(pair) != 2:
+            continue
+        url, ip_value = pair[0], pair[1]
+        if not isinstance(url, str) or not url.startswith("https://"):
+            continue
+        pinned = public_ipv4(ip_value) if isinstance(ip_value, str) and ip_value.strip() else ""
+        if isinstance(ip_value, str) and ip_value.strip() and not pinned:
+            continue
+        cleaned[name] = (url, pinned)
+    return cleaned or None
+
+
+def _valid_url_map(mapping):
+    if not isinstance(mapping, dict):
+        return None
+    cleaned = {
+        name: url
+        for name, url in mapping.items()
+        if isinstance(name, str) and isinstance(url, str) and url.startswith("https://")
+    }
+    return cleaned or None
+
+
+def apply_sources_config(data):
+    global SMART_DNS_SERVERS, PRIORITY_IPS, PUBLISHED_CANDIDATES
+    global DOH_RESOLVERS, PRIORITY_DOH, WIRE_DOH, HOST_LISTS, DISCUSSIONS, RESERVE_DNS
+
+    if not isinstance(data, dict):
+        return False
+
+    applied = False
+    for key, attr in (
+        ("smartDNS", "SMART_DNS_SERVERS"),
+        ("priorityIPs", "PRIORITY_IPS"),
+        ("published", "PUBLISHED_CANDIDATES"),
+    ):
+        if key in data and (parsed := _valid_ip_list(data[key])) is not None:
+            globals()[attr] = parsed
+            applied = True
+
+    for key, attr in (
+        ("doh", "DOH_RESOLVERS"),
+        ("priorityDoH", "PRIORITY_DOH"),
+        ("wireDoH", "WIRE_DOH"),
+    ):
+        if key in data and (parsed := _valid_endpoint_map(data[key])) is not None:
+            globals()[attr] = parsed
+            applied = True
+
+    for key, attr in (("hostLists", "HOST_LISTS"), ("discussions", "DISCUSSIONS")):
+        if key in data and (parsed := _valid_url_map(data[key])) is not None:
+            globals()[attr] = parsed
+            applied = True
+
+    if isinstance(data.get("reserveDNS"), dict):
+        reserve = {}
+        for domain, ips in data["reserveDNS"].items():
+            if isinstance(domain, str) and (parsed := _valid_ip_list(ips)):
+                reserve[domain.strip().lower()] = parsed
+        if reserve:
+            RESERVE_DNS = reserve
+            applied = True
+
+    return applied
+
+
+def load_sources_config(curl, *, use_remote=True, verbose=False):
+    source_label = "встроенная"
+    local_path = app_dir() / "sources.json"
+    if local_path.is_file():
+        try:
+            local_data = json.loads(local_path.read_text(encoding="utf-8-sig"))
+            if apply_sources_config(local_data):
+                source_label = "локальный sources.json"
+        except (OSError, ValueError):
+            pass
+
+    if use_remote:
+        error, body = curl_request(curl, SOURCES_REMOTE_URL, 3, limit=512_000, allow_proxy=False)
+        if error in (7, 28, 35, 56):
+            error, body = curl_request(curl, SOURCES_REMOTE_URL, 3, limit=512_000, allow_proxy=True)
+        if not error and body:
+            try:
+                remote_data = json.loads(body.decode("utf-8-sig"))
+                if apply_sources_config(remote_data):
+                    source_label = "удалённый sources.json (GitHub)"
+            except (ValueError, UnicodeDecodeError):
+                pass
+
+    if verbose:
+        print(f"Источники · конфигурация: {source_label}", flush=True)
+    return source_label
+
+
+def curl_speed_probe(curl, url, ip, timeout, interface=None):
+    args = [
+        curl, "-q", "--silent", "--show-error",
+        "--ipv4", "--proto", "=https",
+        "--noproxy", "*",
+        "--connect-timeout", str(min(timeout, 4)),
+        "--max-time", str(max(timeout, 6)),
+        "--resolve", f"{urlsplit(url).hostname}:443:{ip}",
+        "--output", os.devnull,
+        "--write-out", "%{http_code}\n%{size_download}\n%{time_total}",
+    ]
+    if os.name == "nt":
+        args.append("--ssl-no-revoke")
+    if interface:
+        args += ["--interface", interface]
+    creationflags = subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0
+    try:
+        response = subprocess.run(
+            args + [url],
+            capture_output=True,
+            timeout=max(timeout, 6) + 3,
+            creationflags=creationflags,
+        )
+    except subprocess.TimeoutExpired:
+        return 28, 0, 0, 0.0
+    if response.returncode != 0:
+        return response.returncode, 0, 0, 0.0
+    try:
+        code_text, size_text, time_text = response.stdout.decode("utf-8", errors="replace").strip().splitlines()[:3]
+        return 0, int(code_text), int(float(size_text)), float(time_text)
+    except (ValueError, IndexError):
+        return 1, 0, 0, 0.0
+
+
 def curl_request(curl, url, timeout, *, ip=None, metadata=False, interface=None,
                  limit=4_000_000, accept=None, allow_proxy=False):
     args = [
@@ -459,6 +614,28 @@ class Probe:
     seconds: float = 0.0
 
 
+@dataclass(frozen=True)
+class SpeedResult:
+    ip: str
+    ok: bool
+    kbps: float
+    seconds: float
+    bytes_downloaded: int
+
+
+def measure_ip_speed(curl, ip, timeout, interface=None):
+    total_bytes = 0
+    total_seconds = 0.0
+    for url, min_size in SPEED_TEST_TARGETS:
+        err, code, size, elapsed = curl_speed_probe(curl, url, ip, timeout, interface)
+        if err or code != 200 or size < min_size or elapsed <= 0:
+            return SpeedResult(ip, False, 0.0, total_seconds + elapsed, total_bytes + size)
+        total_bytes += size
+        total_seconds += elapsed
+    kbps = (total_bytes / 1024.0) / total_seconds if total_seconds > 0 else 0.0
+    return SpeedResult(ip, True, kbps, total_seconds, total_bytes)
+
+
 def expected_spotify_response(domain, code, content_type, authenticate, body, redirect=""):
     if domain == "api.spotify.com":
         if code != 401:
@@ -597,24 +774,68 @@ def scan_candidates(pool, curl, candidates, results, timeout, verbose, interface
         results.extend(check_candidates(pool, curl, remaining, timeout, verbose, interface))
 
 
-def ip_score(domains_map):
+def ip_score(domains_map, speed=None):
     has_all_core = all(d in domains_map for d in CORE_DOMAINS)
     has_audio_desktop = all(d in domains_map for d in AUDIO_DESKTOP_DOMAINS)
+    speed_ok = speed is None or (speed.ok and speed.kbps >= MIN_SPEED_KBPS)
+    speed_rank = -round(speed.kbps, 1) if (speed and speed.ok) else 0.0
     return (
         0 if has_all_core else 1,
         0 if has_audio_desktop else 1,
+        0 if speed_ok else 1,
         -len(domains_map),
+        speed_rank,
         sum(domains_map.values()),
     )
 
 
-def best_ip(results):
+def best_ip(results, speed_map=None):
     passed = {}
     for result in results:
         if result.usable:
             passed.setdefault(result.ip, {})[result.domain] = result.seconds
-    ip = min(passed, key=lambda addr: (*ip_score(passed[addr]), addr), default=None)
+    ip = min(
+        passed,
+        key=lambda addr: (*ip_score(passed[addr], speed_map.get(addr) if speed_map else None), addr),
+        default=None,
+    )
     return ip, len(passed[ip]) if ip else 0
+
+
+def select_finalists(results, limit=3):
+    passed = {}
+    for result in results:
+        if result.usable:
+            passed.setdefault(result.ip, {})[result.domain] = result.seconds
+    qualified = [
+        ip for ip, domains_map in passed.items()
+        if all(d in domains_map for d in CORE_DOMAINS)
+    ]
+    if not qualified:
+        return []
+    max_cov = max(len(passed[ip]) for ip in qualified)
+    near_best = [ip for ip in qualified if len(passed[ip]) >= max_cov - 1]
+    near_best.sort(key=lambda addr: (*ip_score(passed[addr]), addr))
+    return near_best[:limit]
+
+
+def evaluate_finalists_speed(curl, results, timeout, interface=None, verbose=False, speed_map=None):
+    if speed_map is None:
+        speed_map = {}
+    finalists = [ip for ip in select_finalists(results) if ip not in speed_map]
+    if not finalists:
+        return speed_map
+    if verbose or len(finalists) > 1:
+        print(f"Скорость  · замер загрузки на лучших IP ({len(finalists)})…", flush=True)
+    for ip in finalists:
+        res = measure_ip_speed(curl, ip, timeout, interface)
+        speed_map[ip] = res
+        if verbose:
+            if res.ok:
+                print(f"  {ip:15} {res.kbps:6.0f} КБ/с ({res.bytes_downloaded // 1024} КБ за {res.seconds:.2f} с)")
+            else:
+                print(f"  {ip:15} ошибка теста скорости")
+    return speed_map
 
 
 def can_finish_early(results, ip):
@@ -628,11 +849,13 @@ def can_finish_early(results, ip):
     )
 
 
-def confirm_winner(pool, curl, results, timeout, verbose, interface):
+def confirm_winner(pool, curl, results, timeout, verbose, interface, *, speed_map=None, measure_speed=True):
     candidates = {(item.domain, item.ip): item for item in results}
     confirmed = set()
     while True:
-        best, coverage = best_ip(candidates.values())
+        if measure_speed and any(can_finish_early(candidates.values(), ip) for ip in select_finalists(candidates.values())):
+            evaluate_finalists_speed(curl, candidates.values(), timeout, interface, verbose, speed_map)
+        best, coverage = best_ip(candidates.values(), speed_map)
         if not best or best in confirmed or not can_finish_early(candidates.values(), best):
             return list(candidates.values())
         print(f"Контрольная проверка {best} на {len(TARGETS)} доменах…", flush=True)
@@ -896,8 +1119,8 @@ def restore_hosts():
     return 0 if code == 0 else 2
 
 
-def print_results(results, sources, apply=False, verbose=False):
-    best, coverage = best_ip(results)
+def print_results(results, sources, apply=False, verbose=False, speed_map=None):
+    best, coverage = best_ip(results, speed_map)
     count = len({item.ip for item in results})
     print(f"\nРезультат · проверено IP: {count}")
     if best is None:
@@ -908,6 +1131,12 @@ def print_results(results, sources, apply=False, verbose=False):
 
     audio_ok = all(d in passed for d in AUDIO_DESKTOP_DOMAINS)
     print(f"Аудио/ПК  · {'подтверждено (аудио CDN + apresolve)' if audio_ok else 'не все домены аудио/ПК доступны'}")
+
+    if speed_map and (speed := speed_map.get(best)):
+        if speed.ok:
+            print(f"Скорость  · ~{speed.kbps:.0f} КБ/с ({speed.bytes_downloaded // 1024} КБ за {speed.seconds:.2f} с)")
+        else:
+            print("Скорость  · тест загрузки не пройден")
 
     essential = [domain for domain in ("open.spotify.com", "accounts.spotify.com") if domain not in passed]
     if essential:
@@ -973,8 +1202,12 @@ def check_for_update(curl):
         print(f"\nДоступно обновление v{latest} · {LATEST_RELEASE_URL}")
 
 
-def finish_search(curl, results, sources, apply, verbose):
-    status = print_results(results, sources, apply, verbose)
+def finish_search(curl, results, sources, apply, verbose, *, timeout=5, interface=None, speed_map=None, measure_speed=True):
+    if measure_speed:
+        if speed_map is None:
+            speed_map = {}
+        evaluate_finalists_speed(curl, results, timeout, interface, verbose, speed_map)
+    status = print_results(results, sources, apply, verbose, speed_map=speed_map)
     check_for_update(curl)
     return status
 
@@ -1011,6 +1244,8 @@ def main():
     parser.add_argument("--preview", action="store_true", help="показать результат без записи в hosts")
     parser.add_argument("--restore", action="store_true", help="удалить записи Spotify из hosts и сбросить DNS")
     parser.add_argument("--ignore-tunnel", action="store_true", help="проверять через текущий маршрут без обхода TUN")
+    parser.add_argument("--no-remote-config", action="store_true", help="не загружать обновлённый sources.json с GitHub")
+    parser.add_argument("--no-speed-test", action="store_true", help="пропустить замер скорости загрузки на финалистах")
     parser.add_argument("--verbose", action="store_true", help="показать результат каждого запроса")
     parser.add_argument("--no-pause", action="store_true", help="не ждать нажатия Enter перед выходом")
     parser.add_argument("--timeout", type=int, choices=range(2, 16), metavar="2–15", default=5,
@@ -1044,6 +1279,12 @@ def main():
     mode = "поиск и обновление hosts" if should_apply else "проверка"
     print(f"Spotify IP Search v{VERSION} · {mode}\n", flush=True)
 
+    load_sources_config(
+        curl,
+        use_remote=not args.no_remote_config and not args.dns_only,
+        verbose=args.verbose,
+    )
+
     interface = None
     if not args.ignore_tunnel and ip_is_overridden(curl):
         if args.verbose:
@@ -1059,12 +1300,21 @@ def main():
             return 2
         print("Маршрут   · прямое подключение", flush=True)
 
+    speed_map = {}
+    measure_speed = not args.no_speed_test
+
     if selected_ip:
         print(f"Проверка  · {selected_ip} на {len(TARGETS)} доменах…", flush=True)
         with ThreadPoolExecutor(max_workers=WORKERS) as pool:
             results = check_candidates(pool, curl, {selected_ip: TARGETS}, args.timeout, args.verbose, interface)
-            results = confirm_winner(pool, curl, results, args.timeout, args.verbose, interface)
-        code = finish_search(curl, results, {selected_ip: ("IP указан вручную",)}, should_apply, args.verbose)
+            results = confirm_winner(
+                pool, curl, results, args.timeout, args.verbose, interface,
+                speed_map=speed_map, measure_speed=measure_speed,
+            )
+        code = finish_search(
+            curl, results, {selected_ip: ("IP указан вручную",)}, should_apply, args.verbose,
+            timeout=args.timeout, interface=interface, speed_map=speed_map, measure_speed=measure_speed,
+        )
         if len(raw_args) == 0 and not args.no_pause:
             pause_at_exit()
         return code
@@ -1101,9 +1351,12 @@ def main():
         if priority_candidates:
             print(f"Проверка  · приоритетных адресов: {len(priority_candidates)}", flush=True)
             scan_candidates(pool, curl, priority_candidates, results, args.timeout, args.verbose, interface)
-            results = confirm_winner(pool, curl, results, args.timeout, args.verbose, interface)
+            results = confirm_winner(
+                pool, curl, results, args.timeout, args.verbose, interface,
+                speed_map=speed_map, measure_speed=measure_speed,
+            )
 
-        best, _ = best_ip(results)
+        best, _ = best_ip(results, speed_map)
         if not can_finish_early(results, best):
             # Этап 2: Стандартные и дополнительные DNS/DoH источники
             print("Поиск     · DNS и DoH…", flush=True)
@@ -1133,9 +1386,12 @@ def main():
 
             print(f"Проверка  · адресов из DNS: {len(candidate_domains)}", flush=True)
             scan_candidates(pool, curl, candidate_domains, results, args.timeout, args.verbose, interface)
-            results = confirm_winner(pool, curl, results, args.timeout, args.verbose, interface)
+            results = confirm_winner(
+                pool, curl, results, args.timeout, args.verbose, interface,
+                speed_map=speed_map, measure_speed=measure_speed,
+            )
 
-        best, _ = best_ip(results)
+        best, _ = best_ip(results, speed_map)
         if not args.dns_only and not can_finish_early(results, best):
             # Этап 3 и 4: Резервный список, GitHub списки и обсуждения
             print(f"Проверка  · резервный список: {len(PUBLISHED_CANDIDATES)} IP", flush=True)
@@ -1159,8 +1415,11 @@ def main():
                                 if candidates.get(ip) is not TARGETS:
                                     candidates.setdefault(ip, set()).add(domain)
                 scan_candidates(pool, curl, candidates, results, args.timeout, args.verbose, interface)
-                results = confirm_winner(pool, curl, results, args.timeout, args.verbose, interface)
-                best, _ = best_ip(results)
+                results = confirm_winner(
+                    pool, curl, results, args.timeout, args.verbose, interface,
+                    speed_map=speed_map, measure_speed=measure_speed,
+                )
+                best, _ = best_ip(results, speed_map)
                 if can_finish_early(results, best):
                     break
                 if index == 0:
@@ -1168,7 +1427,10 @@ def main():
             if unavailable:
                 print(f"Источники · недоступно: {unavailable}", flush=True)
 
-    code = finish_search(curl, results, sources, should_apply, args.verbose)
+    code = finish_search(
+        curl, results, sources, should_apply, args.verbose,
+        timeout=args.timeout, interface=interface, speed_map=speed_map, measure_speed=measure_speed,
+    )
     if len(raw_args) == 0 and not args.no_pause:
         pause_at_exit()
     return code

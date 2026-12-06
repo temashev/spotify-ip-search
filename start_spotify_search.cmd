@@ -1,24 +1,37 @@
 @echo off
 setlocal
+chcp 65001 >nul 2>&1
+set "exe=%~dp0SpotifyIpSearch.exe"
 set "script=%~dp0find_spotify_ip.py"
+
+if exist "%exe%" (
+    "%exe%" %*
+    set "result=%errorlevel%"
+    goto finish
+)
+
 if not exist "%script%" (
-    echo Place this launcher in the same folder as find_spotify_ip.py.
+    echo Поместите лаунчер в одну папку с SpotifyIpSearch.exe или find_spotify_ip.py.
     set "result=2"
     goto finish
 )
 
-if "%~1"=="" (
-    set "SPOTIFY_SEARCH_LAUNCHER=%~f0"
-    powershell.exe -NoProfile -NonInteractive -Command "try { Start-Process -FilePath $env:SPOTIFY_SEARCH_LAUNCHER -ArgumentList '--apply' -Verb RunAs -ErrorAction Stop } catch { Write-Error $_; exit 2 }"
-    if not errorlevel 1 exit /b 0
-    set "result=2"
-    goto finish
+where py >nul 2>&1
+if errorlevel 1 (
+    where python >nul 2>&1
+    if errorlevel 1 (
+        echo Python не найден.
+        echo Скачайте готовый SpotifyIpSearch.exe из раздела Releases на GitHub — для него Python не требуется.
+        set "result=2"
+        goto finish
+    )
+    python -u "%script%" %*
+) else (
+    py -3 -u "%script%" %*
 )
-
-py -3 -u "%script%" %*
 set "result=%errorlevel%"
 
 :finish
 echo.
-pause
+if "%~1"=="" pause
 exit /b %result%
