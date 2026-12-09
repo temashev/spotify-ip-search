@@ -24,7 +24,7 @@ from tempfile import NamedTemporaryFile
 from urllib.parse import urljoin, urlsplit
 
 
-VERSION = "2.0.0"
+VERSION = "2.1.0"
 LATEST_RELEASE_API = "https://api.github.com/repos/temashev/spotify-ip-search/releases/latest"
 LATEST_RELEASE_URL = "https://github.com/temashev/spotify-ip-search/releases/latest"
 SOURCES_REMOTE_URL = "https://raw.githubusercontent.com/temashev/spotify-ip-search/main/sources.json"
