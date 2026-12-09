@@ -5,10 +5,10 @@
 ## Быстрый старт
 
 1. Отключите VPN в режиме TUN (если используется) и закройте Spotify.
-2. Скачайте готовый `SpotifyIpSearch.exe` из [Releases](https://github.com/temashev/spotify-ip-search/releases/latest) (устанавливать Python **не нужно**) и запустите его двойным щелчком.
-   * При запуске из исходников используйте [`start_spotify_search.cmd`](start_spotify_search.cmd) (требуется Python 3.9+).
-3. Программа найдёт подходящий IP, проверит доступ к веб-плееру, авторизации, API, `apresolve` и аудио-CDN, замерит скорость загрузки на лучших кандидатах, после чего запросит права администратора (UAC) для обновления `hosts`, очистит веб-кэш Spotify и сбросит кэш DNS.
-4. Перезапустите Spotify.
+2. Скачайте готовый `SpotifyIpSearch.exe` из [Releases](https://github.com/temashev/spotify-ip-search/releases/latest) (устанавливать Python **не нужно**):
+   * двойной щелчок по `SpotifyIpSearch.exe` сразу запускает поиск, обновление `hosts`, очистку кэша и обновление `list-general.txt` (если найден `zapret`);
+   * для работы через интерактивное меню (как в `zapret`) запустите [`start_spotify_search.cmd`](start_spotify_search.cmd) или `SpotifyIpSearch.exe --menu`.
+3. Подтвердите запрос прав администратора (UAC) для обновления `hosts`, после чего перезапустите Spotify (и `zapret`, если его список обновился).
 
 ## Запуск из командной строки
 
@@ -31,7 +31,14 @@
   .\SpotifyIpSearch.exe --exclude 1.2.3.4
   ```
 * **Прочие флаги**:
+  * `--menu` — интерактивное меню выбора действий
   * `--apply` — применить результат в `hosts` (используется по умолчанию при запуске без параметров)
+  * `--zapret-only` — обновить только `list-general.txt` в папке `zapret`
+  * `--update-zapret` — принудительно обновить `list-general.txt` (с выбором папки, если не найдена)
+  * `--zapret-dir PATH` — указать путь к папке `zapret` или файлу `list-general.txt` (сохраняется)
+  * `--no-zapret` — пропустить обновление `list-general.txt`
+  * `--clear-cache` — очистить только веб-кэш Spotify и сбросить DNS
+  * `--show-hosts` — показать текущие записи Spotify в `hosts`
   * `--dns-only` — искать только через системный DNS и DoH/DoT, не скачивая списки и обсуждения с GitHub
   * `--ignore-tunnel` — выполнять проверки через текущий сетевой маршрут без попытки обхода TUN
   * `--no-remote-config` — использовать только локальный `sources.json` (если есть рядом) или встроенные списки

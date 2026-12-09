@@ -4,11 +4,23 @@
     "164.5.224.81"
   ],
   "priorityIPs": [
-    "217.60.179.6",
+    "45.198.0.84",
+    "147.45.157.50",
+    "185.236.10.57",
+    "91.218.247.249",
     "161.104.89.59",
-    "45.198.0.84"
+    "217.60.179.6"
   ],
   "published": [
+    "147.45.157.50",
+    "191.217.212.117",
+    "185.236.10.57",
+    "91.218.247.249",
+    "46.183.16.225",
+    "143.20.64.55",
+    "143.20.64.192",
+    "217.60.245.219",
+    "217.60.245.233",
     "191.217.212.16",
     "2.26.80.94",
     "201.58.191.60",
@@ -22,7 +34,6 @@
     "5.175.161.3",
     "5.175.161.40",
     "45.13.237.213",
-    "143.20.64.192",
     "31.25.239.132",
     "193.233.112.67",
     "159.194.200.33",
@@ -32,9 +43,6 @@
     "192.255.159.241",
     "107.175.76.134",
     "192.3.233.253",
-    "143.20.64.55",
-    "217.60.245.219",
-    "217.60.245.233",
     "2.27.118.34",
     "103.27.157.38",
     "45.155.204.190",
@@ -51,22 +59,12 @@
     "2.21.72.200",
     "23.44.131.154",
     "23.44.136.84",
-    "35.186.224.24",
-    "35.186.224.26",
-    "35.186.224.33",
     "45.95.233.23",
     "45.144.176.208",
     "84.21.189.133",
     "89.169.39.185",
     "144.31.14.104",
-    "151.101.3.42",
-    "151.101.122.250",
-    "151.101.123.42",
-    "151.101.130.250",
-    "151.101.195.42",
     "193.23.209.189",
-    "199.232.210.250",
-    "199.232.214.250",
     "204.12.192.221"
   ],
   "doh": {
@@ -75,20 +73,14 @@
   },
   "priorityDoH": {
     "Zapret.moe DNS": ["https://dns.zapret.moe/dns-query", ""],
-    "Semqka DNS": ["https://dns.semqka.xyz/dns-query", ""]
+    "Bezmezhau Sync": ["https://sync.bezmezhau.com/dns-query", ""],
+    "Dagami DNS": ["https://dns.dagami.ru/dns-query", ""]
   },
   "wireDoH": {
     "Bezmezhau DNS": ["https://dns.bezmezhau.com/dns-query", ""],
-    "Bezmezhau Sync": ["https://sync.bezmezhau.com/dns-query", ""],
-    "Zombiez DNS": ["https://dns.zombiez.ru/dns-query", ""],
-    "Common Network DNS": ["https://dns.commonnet.work/dns-query", ""],
-    "Dagami DNS": ["https://dns.dagami.ru/dns-query", ""],
     "Wlrus DNS": ["https://dns.wlrus.cfd/dns-query", ""],
+    "Common Network DNS": ["https://dns.commonnet.work/dns-query", ""],
     "Tamaev DNS": ["https://tamaev-gifts.xyz/dns-query", ""],
-    "MagicInfo DNS": ["https://api.magicinfo.art/dns-query", ""],
-    "QUIC Best DNS": ["https://w.quic.best/dns-query", ""],
-    "Quad9 DNS": ["https://dns10.quad9.net/dns-query", "9.9.9.10"],
-    "AdGuard DNS без фильтрации": ["https://unfiltered.adguard-dns.com/dns-query", "94.140.14.140"],
     "dns.malw.link Gateway": ["https://5u35p8m9i7.cloudflare-gateway.com/dns-query", ""]
   },
   "hostLists": {
@@ -96,6 +88,7 @@
     "GeoHide RU": "https://raw.githubusercontent.com/Internet-Helper/GeoHideDNS/main/hosts/hosts",
     "GeoHide US": "https://raw.githubusercontent.com/Internet-Helper/GeoHideDNS/main/hosts/us/hosts",
     "dns.malw.link hosts": "https://raw.githubusercontent.com/ImMALWARE/dns.malw.link/master/hosts",
+    "V3nilla hosts": "https://raw.githubusercontent.com/V3nilla/IPSets-For-Bypass-in-Russia/main/%D0%A0%D0%B0%D0%B7%D0%B1%D0%BB%D0%BE%D0%BA%D0%B8%D1%80%D0%BE%D0%B2%D0%BA%D0%B0%20%D0%BC%D0%BD%D0%BE%D0%B6%D0%B5%D1%81%D1%82%D0%B2%D0%B0%20%D1%81%D0%B5%D1%80%D0%B2%D0%B8%D1%81%D0%BE%D0%B2(%D0%BF%D1%80%D0%B8%D0%BC%D0%B5%D1%80%20-%20ChatGPT)/hosts",
     "Zapret-Manager EU": "https://raw.githubusercontent.com/StressOzz/Zapret-Manager/main/files/GeoHide_hosts_EU",
     "Zapret-Manager RU": "https://raw.githubusercontent.com/StressOzz/Zapret-Manager/main/files/GeoHide_hosts_RU",
     "Zapret-Manager US": "https://raw.githubusercontent.com/StressOzz/Zapret-Manager/main/files/GeoHide_hosts_US",
@@ -111,6 +104,19 @@
     "GitHub issue #817": "https://github.com/Flowseal/zapret-discord-youtube/issues/817",
     "V3nilla #63": "https://github.com/V3nilla/IPSets-For-Bypass-in-Russia/issues/63"
   },
+  "zapretHosts": [
+    "spotify.com",
+    "scdn.co",
+    "spotifycdn.com",
+    "pscdn.co",
+    "audio-ak-spotify-com.akamaized.net",
+    "audio4-ak-spotify-com.akamaized.net",
+    "heads-ak-spotify-com.akamaized.net",
+    "heads4-ak-spotify-com.akamaized.net"
+  ],
+  "zapretListURLs": [
+    "https://raw.githubusercontent.com/Flowseal/zapret-discord-youtube/main/lists/list-general.txt"
+  ],
   "reserveDNS": {
     "spotify.com": ["35.186.224.24"],
     "www.spotify.com": ["151.101.3.42", "151.101.67.42", "151.101.131.42", "151.101.195.42"],

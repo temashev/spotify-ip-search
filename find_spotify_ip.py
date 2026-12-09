@@ -126,21 +126,15 @@ DOH_RESOLVERS = {
 
 PRIORITY_DOH = {
     "Zapret.moe DNS": ("https://dns.zapret.moe/dns-query", ""),
-    "Semqka DNS": ("https://dns.semqka.xyz/dns-query", ""),
+    "Bezmezhau Sync": ("https://sync.bezmezhau.com/dns-query", ""),
+    "Dagami DNS": ("https://dns.dagami.ru/dns-query", ""),
 }
 
 WIRE_DOH = {
     "Bezmezhau DNS": ("https://dns.bezmezhau.com/dns-query", ""),
-    "Bezmezhau Sync": ("https://sync.bezmezhau.com/dns-query", ""),
-    "Zombiez DNS": ("https://dns.zombiez.ru/dns-query", ""),
-    "Common Network DNS": ("https://dns.commonnet.work/dns-query", ""),
-    "Dagami DNS": ("https://dns.dagami.ru/dns-query", ""),
     "Wlrus DNS": ("https://dns.wlrus.cfd/dns-query", ""),
+    "Common Network DNS": ("https://dns.commonnet.work/dns-query", ""),
     "Tamaev DNS": ("https://tamaev-gifts.xyz/dns-query", ""),
-    "MagicInfo DNS": ("https://api.magicinfo.art/dns-query", ""),
-    "QUIC Best DNS": ("https://w.quic.best/dns-query", ""),
-    "Quad9 DNS": ("https://dns10.quad9.net/dns-query", "9.9.9.10"),
-    "AdGuard DNS без фильтрации": ("https://unfiltered.adguard-dns.com/dns-query", "94.140.14.140"),
     "dns.malw.link Gateway": ("https://5u35p8m9i7.cloudflare-gateway.com/dns-query", ""),
 }
 
@@ -151,6 +145,7 @@ HOST_LISTS = {
     "GeoHide RU": GEOHIDE_HOSTS + "hosts",
     "GeoHide US": GEOHIDE_HOSTS + "us/hosts",
     "dns.malw.link hosts": "https://raw.githubusercontent.com/ImMALWARE/dns.malw.link/master/hosts",
+    "V3nilla hosts": "https://raw.githubusercontent.com/V3nilla/IPSets-For-Bypass-in-Russia/main/%D0%A0%D0%B0%D0%B7%D0%B1%D0%BB%D0%BE%D0%BA%D0%B8%D1%80%D0%BE%D0%B2%D0%BA%D0%B0%20%D0%BC%D0%BD%D0%BE%D0%B6%D0%B5%D1%81%D1%82%D0%B2%D0%B0%20%D1%81%D0%B5%D1%80%D0%B2%D0%B8%D1%81%D0%BE%D0%B2(%D0%BF%D1%80%D0%B8%D0%BC%D0%B5%D1%80%20-%20ChatGPT)/hosts",
     "Zapret-Manager EU": ZAPRET_HOSTS + "GeoHide_hosts_EU",
     "Zapret-Manager RU": ZAPRET_HOSTS + "GeoHide_hosts_RU",
     "Zapret-Manager US": ZAPRET_HOSTS + "GeoHide_hosts_US",
@@ -170,27 +165,29 @@ DISCUSSIONS = {
 }
 
 PRIORITY_IPS = (
-    "217.60.179.6",
-    "161.104.89.59",
     "45.198.0.84",
+    "147.45.157.50",
+    "185.236.10.57",
+    "91.218.247.249",
+    "161.104.89.59",
+    "217.60.179.6",
 )
 
 PUBLISHED_CANDIDATES = (
-    "191.217.212.16", "2.26.80.94", "201.58.191.60", "179.254.166.174",
-    "217.144.190.216", "48.102.233.174", "217.60.179.6", "31.58.216.201",
-    "37.221.93.128", "37.221.93.141", "5.175.161.3", "5.175.161.40",
-    "45.13.237.213", "143.20.64.192", "31.25.239.132", "193.233.112.67",
+    "147.45.157.50", "191.217.212.117", "185.236.10.57", "91.218.247.249",
+    "46.183.16.225", "143.20.64.55", "143.20.64.192", "217.60.245.219",
+    "217.60.245.233", "191.217.212.16", "2.26.80.94", "201.58.191.60",
+    "179.254.166.174", "217.144.190.216", "48.102.233.174", "217.60.179.6",
+    "31.58.216.201", "37.221.93.128", "37.221.93.141", "5.175.161.3",
+    "5.175.161.40", "45.13.237.213", "31.25.239.132", "193.233.112.67",
     "159.194.200.33", "193.233.112.68", "193.233.112.88", "192.255.159.240",
-    "192.255.159.241", "107.175.76.134", "192.3.233.253", "143.20.64.55",
-    "217.60.245.219", "217.60.245.233", "2.27.118.34", "103.27.157.38",
-    "45.155.204.190", "37.230.192.51", "77.239.114.0", "95.182.120.241",
-    "204.12.192.222", "134.0.118.88", "185.246.223.127", "185.87.51.182",
-    "142.54.189.109", "63.141.252.206", "46.8.158.6", "2.21.72.200",
-    "23.44.131.154", "23.44.136.84", "35.186.224.24", "35.186.224.26",
-    "35.186.224.33", "45.95.233.23", "45.144.176.208", "84.21.189.133",
-    "89.169.39.185", "144.31.14.104", "151.101.3.42", "151.101.122.250",
-    "151.101.123.42", "151.101.130.250", "151.101.195.42", "193.23.209.189",
-    "199.232.210.250", "199.232.214.250", "204.12.192.221",
+    "192.255.159.241", "107.175.76.134", "192.3.233.253", "2.27.118.34",
+    "103.27.157.38", "45.155.204.190", "37.230.192.51", "77.239.114.0",
+    "95.182.120.241", "204.12.192.222", "134.0.118.88", "185.246.223.127",
+    "185.87.51.182", "142.54.189.109", "63.141.252.206", "46.8.158.6",
+    "2.21.72.200", "23.44.131.154", "23.44.136.84", "45.95.233.23",
+    "45.144.176.208", "84.21.189.133", "89.169.39.185", "144.31.14.104",
+    "193.23.209.189", "204.12.192.221",
 )
 
 RESERVE_DNS = {
@@ -225,10 +222,24 @@ RESERVE_DNS = {
     ),
 }
 
+ZAPRET_HOSTS = (
+    "spotify.com",
+    "scdn.co",
+    "spotifycdn.com",
+    "pscdn.co",
+    "audio-ak-spotify-com.akamaized.net",
+    "audio4-ak-spotify-com.akamaized.net",
+    "heads-ak-spotify-com.akamaized.net",
+    "heads4-ak-spotify-com.akamaized.net",
+)
+ZAPRET_LIST_URLS = (
+    "https://raw.githubusercontent.com/Flowseal/zapret-discord-youtube/main/lists/list-general.txt",
+)
+
 MAX_SOURCE_IPS = 64
 WORKERS = 16
 MIN_APPLY_DOMAINS = 9
-MIN_QUICK_DOMAINS = 22
+MIN_QUICK_DOMAINS = 18
 DNS_FLUSH_FAILED = 3
 METADATA_MARKER = b"\n__SPOTIFY_IP_RESULT__\n"
 
@@ -304,9 +315,33 @@ def _valid_url_map(mapping):
     return cleaned or None
 
 
+def _valid_host_list(values):
+    if not isinstance(values, list):
+        return None
+    cleaned = []
+    for value in values:
+        if not isinstance(value, str):
+            continue
+        item = value.strip()
+        if not item or item.startswith("#") or any(ch.isspace() for ch in item):
+            continue
+        host = item.lstrip("^").rstrip(".")
+        if re.fullmatch(r"[A-Za-z0-9.-]+", host) and "." in host:
+            cleaned.append(item)
+    return tuple(dict.fromkeys(cleaned))
+
+
+def _valid_url_list(values):
+    if not isinstance(values, list):
+        return None
+    cleaned = [u.strip() for u in values if isinstance(u, str) and u.strip().startswith("https://")]
+    return tuple(dict.fromkeys(cleaned))
+
+
 def apply_sources_config(data):
     global SMART_DNS_SERVERS, PRIORITY_IPS, PUBLISHED_CANDIDATES
     global DOH_RESOLVERS, PRIORITY_DOH, WIRE_DOH, HOST_LISTS, DISCUSSIONS, RESERVE_DNS
+    global ZAPRET_HOSTS, ZAPRET_LIST_URLS
 
     if not isinstance(data, dict):
         return False
@@ -334,6 +369,14 @@ def apply_sources_config(data):
         if key in data and (parsed := _valid_url_map(data[key])) is not None:
             globals()[attr] = parsed
             applied = True
+
+    if "zapretHosts" in data and (parsed := _valid_host_list(data["zapretHosts"])) is not None:
+        ZAPRET_HOSTS = parsed
+        applied = True
+
+    if "zapretListURLs" in data and (parsed := _valid_url_list(data["zapretListURLs"])) is not None:
+        ZAPRET_LIST_URLS = parsed
+        applied = True
 
     if isinstance(data.get("reserveDNS"), dict):
         reserve = {}
@@ -491,21 +534,33 @@ def smart_dns_lookup(domain, interface, context):
     source_address = (interface, 0) if interface else None
     for server in SMART_DNS_SERVERS:
         try:
-            with socket.create_connection((server, 853), timeout=4, source_address=source_address) as raw:
+            with socket.create_connection((server, 853), timeout=3, source_address=source_address) as raw:
                 with context.wrap_socket(raw, server_hostname="dns.malw.link") as tls:
                     tls.sendall(struct.pack("!H", len(query)) + query)
                     with tls.makefile("rb") as stream:
                         size_raw = stream.read(2)
-                        if len(size_raw) < 2:
-                            continue
-                        size, = struct.unpack("!H", size_raw)
-                        reply = stream.read(size)
-            records = parse_dns_reply(reply, 0x5350)
-            if records:
-                return records, ""
+                        if len(size_raw) >= 2:
+                            size, = struct.unpack("!H", size_raw)
+                            reply = stream.read(size)
+                            records = parse_dns_reply(reply, 0x5350)
+                            if records:
+                                return records, ""
+        except (OSError, struct.error, IndexError, ValueError):
+            pass
+        # Фолбэк на UDP/53, если DoT/853 заблокирован или недоступен.
+        try:
+            with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as udp:
+                udp.settimeout(3)
+                if source_address:
+                    udp.bind(source_address)
+                udp.sendto(query, (server, 53))
+                reply, _ = udp.recvfrom(4096)
+                records = parse_dns_reply(reply, 0x5350)
+                if records:
+                    return records, ""
         except (OSError, struct.error, IndexError, ValueError):
             continue
-    return set(), "нет ответа DNS over TLS"
+    return set(), "нет ответа SmartDNS"
 
 
 def doh_lookup(curl, domain, endpoint_info, interface):
@@ -1101,6 +1156,330 @@ def apply_result(ip, domains):
     return 0 if cache_ok and code == 0 else 2
 
 
+def user_config_path():
+    local = Path(os.environ.get("LOCALAPPDATA", ""))
+    if local.is_absolute():
+        return local / "SpotifyIpSearch" / "config.json"
+    return app_dir() / "spotify_ip_search_config.json"
+
+
+def load_user_config():
+    path = user_config_path()
+    if not path.is_file():
+        return {}
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        return data if isinstance(data, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def save_user_config(data):
+    path = user_config_path()
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+    except OSError:
+        pass
+
+
+def resolve_zapret_paths(candidate):
+    if not candidate:
+        return None
+    try:
+        path = Path(candidate).expanduser()
+        if not path.exists():
+            return None
+        path = path.resolve()
+    except OSError:
+        return None
+    if path.is_file():
+        if path.suffix.lower() != ".txt":
+            return None
+        root = path.parent.parent if path.parent.name.lower() == "lists" else path.parent
+        return root, path
+    for sub in (path / "lists" / "list-general.txt", path / "list-general.txt"):
+        if sub.is_file():
+            return path, sub
+    return None
+
+
+def _extract_zapret_paths_from_cmd(cmdline):
+    if not cmdline:
+        return None
+    for match in re.finditer(r'--hostlist=(?:"([^"]+)"|([^\s]+))', cmdline, flags=re.I):
+        target = match.group(1) or match.group(2)
+        if target and "list-general" in target.lower():
+            if resolved := resolve_zapret_paths(target):
+                return resolved
+    for match in re.finditer(r'(?:"([^"]*winws\.exe)"|([A-Za-z]:\\[^\s"]*winws\.exe))', cmdline, flags=re.I):
+        exe_path = match.group(1) or match.group(2)
+        if exe_path:
+            exe = Path(exe_path)
+            for root in (exe.parent.parent, exe.parent):
+                if resolved := resolve_zapret_paths(root):
+                    return resolved
+    return None
+
+
+def _run_ps(powershell, command, timeout=7):
+    creationflags = subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0
+    try:
+        res = subprocess.run(
+            [powershell, "-NoProfile", "-NonInteractive", "-Command", command],
+            capture_output=True, timeout=timeout, creationflags=creationflags,
+        )
+        return res.stdout.decode("utf-8", errors="replace").strip()
+    except (OSError, subprocess.TimeoutExpired):
+        return ""
+
+
+def query_zapret_wmi(powershell, *, include_processes=False):
+    svc_cmd = (
+        "Get-CimInstance Win32_Service | Where-Object { $_.PathName -match 'winws|zapret' } | "
+        "ForEach-Object { $_.PathName }"
+    )
+    for line in _run_ps(powershell, svc_cmd).splitlines():
+        if resolved := _extract_zapret_paths_from_cmd(line):
+            return resolved
+    if include_processes:
+        proc_cmd = (
+            "Get-CimInstance Win32_Process -Filter \"Name='winws.exe'\" | "
+            "ForEach-Object { \"$($_.ExecutablePath) $($_.CommandLine)\" }"
+        )
+        for line in _run_ps(powershell, proc_cmd).splitlines():
+            if resolved := _extract_zapret_paths_from_cmd(line):
+                return resolved
+    return None
+
+
+def is_winws_running(powershell):
+    out = _run_ps(powershell, "if (Get-Process -Name winws -ErrorAction SilentlyContinue) { '1' }")
+    return out == "1"
+
+
+def scan_common_zapret_dirs():
+    candidates = []
+    home = Path.home()
+    roots = [
+        app_dir(),
+        app_dir().parent,
+        Path.cwd(),
+        home / "Desktop",
+        home / "Downloads",
+        home / "Documents",
+        home,
+    ]
+    for letter in "CDEFGHIJKLMNOPQRSTUVWXYZ":
+        drive = Path(f"{letter}:\\")
+        if drive.is_dir():
+            roots.append(drive)
+
+    seen = set()
+    for base in roots:
+        if not base.is_dir():
+            continue
+        if resolved := resolve_zapret_paths(base):
+            return resolved
+        try:
+            for entry in base.iterdir():
+                if not entry.is_dir() or entry in seen:
+                    continue
+                seen.add(entry)
+                if "zapret" in entry.name.lower():
+                    if resolved := resolve_zapret_paths(entry):
+                        return resolved
+                    try:
+                        for sub in entry.iterdir():
+                            if sub.is_dir():
+                                if resolved := resolve_zapret_paths(sub):
+                                    return resolved
+                    except OSError:
+                        pass
+        except OSError:
+            continue
+    return None
+
+
+def pick_zapret_folder(powershell):
+    ps_cmd = (
+        "Add-Type -AssemblyName System.Windows.Forms; "
+        "$d = New-Object System.Windows.Forms.FolderBrowserDialog; "
+        "$d.Description = 'Выберите папку с zapret (где есть lists\\list-general.txt)'; "
+        "if ($d.ShowDialog() -eq [System.Windows.Forms.DialogResult]::OK) { $d.SelectedPath }"
+    )
+    selected = _run_ps(powershell, ps_cmd, timeout=120)
+    if selected:
+        if resolved := resolve_zapret_paths(selected):
+            return resolved
+    if sys.stdin and sys.stdin.isatty():
+        try:
+            manual = input("Введите путь к папке zapret (или Enter для отмены): ").strip().strip('"')
+        except (EOFError, KeyboardInterrupt):
+            return None
+        if manual:
+            return resolve_zapret_paths(manual)
+    return None
+
+
+def find_zapret_list(powershell, explicit_dir=None, *, prompt_if_missing=False):
+    if explicit_dir:
+        resolved = resolve_zapret_paths(explicit_dir)
+        if resolved:
+            cfg = load_user_config()
+            cfg["zapret_dir"] = str(resolved[0])
+            save_user_config(cfg)
+        return resolved
+
+    cfg = load_user_config()
+    if saved := cfg.get("zapret_dir"):
+        if resolved := resolve_zapret_paths(saved):
+            return resolved
+
+    if resolved := query_zapret_wmi(powershell, include_processes=is_admin()):
+        cfg["zapret_dir"] = str(resolved[0])
+        save_user_config(cfg)
+        return resolved
+
+    if resolved := scan_common_zapret_dirs():
+        cfg["zapret_dir"] = str(resolved[0])
+        save_user_config(cfg)
+        return resolved
+
+    if prompt_if_missing:
+        if resolved := pick_zapret_folder(powershell):
+            cfg["zapret_dir"] = str(resolved[0])
+            save_user_config(cfg)
+            return resolved
+    return None
+
+
+def fetch_zapret_hosts(curl):
+    hosts = list(ZAPRET_HOSTS)
+    for url in ZAPRET_LIST_URLS:
+        error, body = curl_request(curl, url, 8, limit=2_000_000, allow_proxy=False)
+        if error in (7, 28, 35, 56):
+            error, body = curl_request(curl, url, 8, limit=2_000_000, allow_proxy=True)
+        if error or not body:
+            continue
+        for raw_line in body.decode("utf-8-sig", errors="replace").splitlines():
+            item = raw_line.strip()
+            if not item or item.startswith("#") or any(ch.isspace() for ch in item):
+                continue
+            host = item.lstrip("^").rstrip(".")
+            if re.fullmatch(r"[A-Za-z0-9.-]+", host) and "." in host:
+                hosts.append(item)
+    return list(dict.fromkeys(hosts))
+
+
+def merge_list_general_contents(original, hosts_to_add):
+    if b"\x00" in original:
+        raise ValueError("Файл list-general.txt содержит нулевые байты.")
+    bom = b"\xef\xbb\xbf" if original.startswith(b"\xef\xbb\xbf") else b""
+    content = original[len(bom):].decode("utf-8", errors="replace")
+    newline = "\r\n" if "\r\n" in content or "\n" not in content else "\n"
+
+    existing = set()
+    for line in content.splitlines():
+        item = line.partition("#")[0].strip()
+        if item:
+            existing.add(item.lstrip("^").rstrip(".").lower())
+
+    added = []
+    for host in hosts_to_add:
+        key = host.lstrip("^").rstrip(".").lower()
+        if key not in existing:
+            existing.add(key)
+            added.append(host)
+
+    if not added:
+        return original, []
+
+    if content and not content.endswith("\n"):
+        content += newline
+    updated = content + "".join(f"{host}{newline}" for host in added)
+    return bom + updated.encode("utf-8"), added
+
+
+def update_zapret_list(curl, powershell, explicit_dir=None, *, prompt_if_missing=False, verbose=False):
+    resolved = find_zapret_list(powershell, explicit_dir, prompt_if_missing=prompt_if_missing)
+    if not resolved:
+        if explicit_dir:
+            print(f"Zapret    · не найден list-general.txt в {explicit_dir}")
+            return 2
+        if prompt_if_missing:
+            print("Zapret    · папка с zapret не найдена.")
+            return 1
+        if verbose:
+            print("Zapret    · папка с zapret не обнаружена (пропуск)")
+        return 0
+
+    zapret_dir, list_path = resolved
+    hosts_to_add = fetch_zapret_hosts(curl)
+    original = list_path.read_bytes()
+    updated, added = merge_list_general_contents(original, hosts_to_add)
+    if not added:
+        print(f"Zapret    · {list_path.name} актуален ({zapret_dir})")
+        return 0
+
+    backup = list_path.with_suffix(".txt.bak")
+    try:
+        if not backup.exists():
+            backup.write_bytes(original)
+        list_path.write_bytes(updated)
+    except PermissionError:
+        print(f"Zapret    · нет прав на запись в {list_path}. Запустите от имени администратора.")
+        return 2
+    except OSError as exc:
+        print(f"Zapret    · ошибка записи {list_path}: {exc}")
+        return 2
+
+    print(f"Zapret    · {list_path}: добавлено хостов: {len(added)}")
+    if verbose:
+        print("  Добавлены: " + ", ".join(added))
+    if is_winws_running(powershell):
+        print("Zapret    · перезапустите zapret (winws.exe), чтобы применить обновлённый список.")
+    return 0
+
+
+def show_current_hosts():
+    system = Path(os.environ.get("SystemRoot", r"C:\Windows")) / "System32"
+    hosts_path = system / "drivers" / "etc" / "hosts"
+    try:
+        content = hosts_path.read_text(encoding="utf-8", errors="replace")
+    except OSError as exc:
+        print(f"hosts     · ошибка чтения: {exc}")
+        return 2
+    found = []
+    for line in content.splitlines():
+        fields = line.partition("#")[0].split()
+        if len(fields) >= 2 and any(alias.rstrip(".").lower() in TARGETS for alias in fields[1:]):
+            found.append(line.strip())
+    if not found:
+        print("hosts     · записей Spotify не найдено.")
+        return 0
+    print(f"hosts     · найдено записей Spotify: {len(found)}\n")
+    for line in found:
+        print(" ", line)
+    return 0
+
+
+def clear_cache_and_dns():
+    cache_ok = clear_spotify_web_cache()
+    system = Path(os.environ.get("SystemRoot", r"C:\Windows")) / "System32"
+    creationflags = subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0
+    try:
+        result = subprocess.run(
+            [str(system / "ipconfig.exe"), "/flushdns"],
+            capture_output=True, timeout=15, creationflags=creationflags,
+        )
+        dns_ok = result.returncode == 0
+    except (OSError, subprocess.TimeoutExpired):
+        dns_ok = False
+    print("DNS       · кэш сброшен" if dns_ok else "DNS       · ошибка сброса кэша")
+    return 0 if cache_ok and dns_ok else 2
+
+
 def restore_hosts():
     print("hosts     · удаляю записи Spotify…", flush=True)
     try:
@@ -1171,13 +1550,6 @@ def host_list(curl, label, url, parse):
     return label, parse(body.decode("utf-8-sig", errors="replace")), ""
 
 
-def fallback_sources(pool, curl):
-    yield [("Встроенный список", PUBLISHED_CANDIDATES, "")]
-    for sources, parse in ((HOST_LISTS, listed_hosts_ips), (DISCUSSIONS, discussion_ips)):
-        tasks = [pool.submit(host_list, curl, label, url, parse) for label, url in sources.items()]
-        yield [task.result() for task in tasks]
-
-
 def check_for_update(curl):
     error, body = curl_request(
         curl, LATEST_RELEASE_API, 3, limit=256_000,
@@ -1226,68 +1598,23 @@ def pause_at_exit():
         pass
 
 
-def main():
-    setup_console()
-    raw_args = sys.argv[1:]
-    if len(raw_args) >= 1 and raw_args[0] == "--write-hosts":
-        return write_hosts_child(raw_args[1:], restore=False)
-    if len(raw_args) >= 1 and raw_args[0] == "--write-hosts-restore":
-        return write_hosts_child([], restore=True)
-
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--version", action="version", version=VERSION)
-    parser.add_argument("--dns-only", action="store_true", help="пропустить списки адресов и обсуждения на GitHub")
-    parser.add_argument("--exclude", metavar="IP", action="append", default=[],
-                        help="пропустить старый IPv4 (можно указать несколько раз)")
-    parser.add_argument("--check-ip", metavar="IP", help="проверить один IPv4 на всех доменах Spotify")
-    parser.add_argument("--apply", action="store_true", help="обновить hosts и очистить веб-кэш Spotify и DNS")
-    parser.add_argument("--preview", action="store_true", help="показать результат без записи в hosts")
-    parser.add_argument("--restore", action="store_true", help="удалить записи Spotify из hosts и сбросить DNS")
-    parser.add_argument("--ignore-tunnel", action="store_true", help="проверять через текущий маршрут без обхода TUN")
-    parser.add_argument("--no-remote-config", action="store_true", help="не загружать обновлённый sources.json с GitHub")
-    parser.add_argument("--no-speed-test", action="store_true", help="пропустить замер скорости загрузки на финалистах")
-    parser.add_argument("--verbose", action="store_true", help="показать результат каждого запроса")
-    parser.add_argument("--no-pause", action="store_true", help="не ждать нажатия Enter перед выходом")
-    parser.add_argument("--timeout", type=int, choices=range(2, 16), metavar="2–15", default=5,
-                        help="лимит на одну HTTPS-проверку в секундах (по умолчанию 5)")
-    args = parser.parse_args(raw_args)
-
-    if args.apply and args.preview:
-        parser.error("флаги --apply и --preview нельзя указывать вместе")
-
-    if args.restore:
-        code = restore_hosts()
-        if len(raw_args) == 0 and not args.no_pause:
-            pause_at_exit()
-        return code
-
-    curl = shutil.which("curl.exe") or shutil.which("curl")
-    powershell = shutil.which("powershell.exe")
-    if not curl or not powershell:
-        parser.exit(2, "Для запуска нужны curl.exe и Windows PowerShell.\n")
-
-    excluded = {public_ipv4(ip) for ip in args.exclude}
-    if None in excluded:
-        parser.error("--exclude ожидает публичный IPv4")
-
-    selected_ip = public_ipv4(args.check_ip) if args.check_ip is not None else None
-    if args.check_ip is not None and (selected_ip is None or selected_ip in excluded):
-        parser.error("--check-ip ожидает публичный IPv4, которого нет в --exclude")
-
-    # При запуске без аргументов (двойной щелчок по .exe) автоматически применяем результат.
-    should_apply = not args.preview and (args.apply or len(raw_args) == 0)
+def run_search_workflow(curl, powershell, *, should_apply, dns_only=False, excluded=None,
+                        selected_ip=None, ignore_tunnel=False, no_remote_config=False,
+                        no_speed_test=False, verbose=False, timeout=5,
+                        update_zapret=False, no_zapret=False, zapret_dir=None):
+    excluded = excluded or set()
     mode = "поиск и обновление hosts" if should_apply else "проверка"
     print(f"Spotify IP Search v{VERSION} · {mode}\n", flush=True)
 
     load_sources_config(
         curl,
-        use_remote=not args.no_remote_config and not args.dns_only,
-        verbose=args.verbose,
+        use_remote=not no_remote_config and not dns_only,
+        verbose=verbose,
     )
 
     interface = None
-    if not args.ignore_tunnel and ip_is_overridden(curl):
-        if args.verbose:
+    if not ignore_tunnel and ip_is_overridden(curl):
+        if verbose:
             print("Туннель перенаправляет HTTPS. Ищу физический адаптер…", flush=True)
         interface = next(
             (address for address in physical_addresses(powershell) if not ip_is_overridden(curl, address)),
@@ -1295,28 +1622,26 @@ def main():
         )
         if not interface:
             print("Проверить конкретные IP не удалось. Отключите режим TUN или используйте --ignore-tunnel.")
-            if len(raw_args) == 0 and not args.no_pause:
-                pause_at_exit()
             return 2
         print("Маршрут   · прямое подключение", flush=True)
 
     speed_map = {}
-    measure_speed = not args.no_speed_test
+    measure_speed = not no_speed_test
 
     if selected_ip:
         print(f"Проверка  · {selected_ip} на {len(TARGETS)} доменах…", flush=True)
         with ThreadPoolExecutor(max_workers=WORKERS) as pool:
-            results = check_candidates(pool, curl, {selected_ip: TARGETS}, args.timeout, args.verbose, interface)
+            results = check_candidates(pool, curl, {selected_ip: TARGETS}, timeout, verbose, interface)
             results = confirm_winner(
-                pool, curl, results, args.timeout, args.verbose, interface,
+                pool, curl, results, timeout, verbose, interface,
                 speed_map=speed_map, measure_speed=measure_speed,
             )
         code = finish_search(
-            curl, results, {selected_ip: ("IP указан вручную",)}, should_apply, args.verbose,
-            timeout=args.timeout, interface=interface, speed_map=speed_map, measure_speed=measure_speed,
+            curl, results, {selected_ip: ("IP указан вручную",)}, should_apply, verbose,
+            timeout=timeout, interface=interface, speed_map=speed_map, measure_speed=measure_speed,
         )
-        if len(raw_args) == 0 and not args.no_pause:
-            pause_at_exit()
+        if not no_zapret and (update_zapret or should_apply):
+            update_zapret_list(curl, powershell, zapret_dir, prompt_if_missing=update_zapret, verbose=verbose)
         return code
 
     sources = {}
@@ -1324,25 +1649,37 @@ def main():
     context = ssl.create_default_context()
 
     with ThreadPoolExecutor(max_workers=WORKERS) as pool:
-        # Этап 1: Приоритетные SmartDNS/DoH и быстрые кандидаты
+        host_list_futures = []
+        discussion_futures = []
+        if not dns_only:
+            host_list_futures = [
+                pool.submit(host_list, curl, label, url, listed_hosts_ips)
+                for label, url in HOST_LISTS.items()
+            ]
+            discussion_futures = [
+                pool.submit(host_list, curl, label, url, discussion_ips)
+                for label, url in DISCUSSIONS.items()
+            ]
+
         print("Поиск     · приоритетные источники…", flush=True)
         priority_candidates = {}
+        priority_domains = ("open.spotify.com", "spclient.wg.spotify.com")
         priority_queries = [
             (name, "wire_doh", endpoint_info, domain,
              pool.submit(lookup, powershell, curl, domain, name, "wire_doh", endpoint_info, interface, context))
             for name, endpoint_info in PRIORITY_DOH.items()
-            for domain in DISCOVERY_DOMAINS
+            for domain in priority_domains
         ]
         for source, _, _, domain, future in priority_queries:
             addresses, error = future.result()
-            if args.verbose:
+            if verbose:
                 answer = error or ", ".join(sorted(addresses)) or "нет IPv4"
                 print(f"  {source} · {domain}: {answer}")
             for ip in sorted(addresses - excluded):
                 sources.setdefault(ip, {})[source] = None
                 priority_candidates.setdefault(ip, set()).update(TARGETS)
 
-        if not args.dns_only:
+        if not dns_only:
             for ip in PRIORITY_IPS:
                 if ip not in excluded:
                     sources.setdefault(ip, {})["Приоритетный список"] = None
@@ -1350,21 +1687,19 @@ def main():
 
         if priority_candidates:
             print(f"Проверка  · приоритетных адресов: {len(priority_candidates)}", flush=True)
-            scan_candidates(pool, curl, priority_candidates, results, args.timeout, args.verbose, interface)
+            scan_candidates(pool, curl, priority_candidates, results, timeout, verbose, interface)
             results = confirm_winner(
-                pool, curl, results, args.timeout, args.verbose, interface,
+                pool, curl, results, timeout, verbose, interface,
                 speed_map=speed_map, measure_speed=measure_speed,
             )
 
         best, _ = best_ip(results, speed_map)
         if not can_finish_early(results, best):
-            # Этап 2: Стандартные и дополнительные DNS/DoH источники
             print("Поиск     · DNS и DoH…", flush=True)
             dns_specs = [
                 (SYSTEM_DNS, "system", None),
                 (SMART_DNS, "smart", None),
                 (LOCAL, "local", None),
-                *((name, "doh", ep) for name, ep in DOH_RESOLVERS.items()),
                 *((name, "wire_doh", ep) for name, ep in WIRE_DOH.items()),
             ]
             queries = [
@@ -1376,60 +1711,228 @@ def main():
             candidate_domains = {}
             for source, kind, domain, future in queries:
                 addresses, error = future.result()
-                if args.verbose:
+                if verbose:
                     answer = error or ", ".join(sorted(addresses)) or "нет IPv4"
                     print(f"  {source} · {domain}: {answer}")
                 for ip in sorted(addresses - excluded):
                     sources.setdefault(ip, {})[source] = None
-                    domains = (domain,) if kind in ("doh", "wire_doh") else TARGETS
+                    domains = (domain,) if kind == "wire_doh" else TARGETS
                     candidate_domains.setdefault(ip, set()).update(domains)
 
             print(f"Проверка  · адресов из DNS: {len(candidate_domains)}", flush=True)
-            scan_candidates(pool, curl, candidate_domains, results, args.timeout, args.verbose, interface)
+            scan_candidates(pool, curl, candidate_domains, results, timeout, verbose, interface)
             results = confirm_winner(
-                pool, curl, results, args.timeout, args.verbose, interface,
+                pool, curl, results, timeout, verbose, interface,
                 speed_map=speed_map, measure_speed=measure_speed,
             )
 
         best, _ = best_ip(results, speed_map)
-        if not args.dns_only and not can_finish_early(results, best):
-            # Этап 3 и 4: Резервный список, GitHub списки и обсуждения
-            print(f"Проверка  · резервный список: {len(PUBLISHED_CANDIDATES)} IP", flush=True)
+        if not dns_only and not can_finish_early(results, best):
             unavailable = 0
-            for index, lists in enumerate(fallback_sources(pool, curl)):
+            stages = [
+                ("Поиск     · открытые списки…", [future.result() for future in host_list_futures]),
+                (f"Проверка  · резервный список: {len(PUBLISHED_CANDIDATES)} IP",
+                 [("Встроенный список", PUBLISHED_CANDIDATES, ""), *(future.result() for future in discussion_futures)]),
+            ]
+            for index, (banner, lists) in enumerate(stages):
+                print(banner, flush=True)
                 candidates = {}
                 for label, addresses, error in lists:
                     if error:
                         unavailable += 1
-                    if args.verbose:
+                    if verbose:
                         print(f"  {label} · {error or ', '.join(addresses) or 'нет IPv4'}", flush=True)
                     for ip in addresses:
                         if ip not in excluded:
                             sources.setdefault(ip, {})[label] = None
                             candidates[ip] = TARGETS
-                if index == 0:
+                if index == 1:
+                    for name, ep in DOH_RESOLVERS.items():
+                        for domain in DISCOVERY_DOMAINS:
+                            addresses, _ = doh_lookup(curl, domain, ep, interface)
+                            for ip in sorted(addresses - excluded):
+                                sources.setdefault(ip, {})[name] = None
+                                if candidates.get(ip) is not TARGETS:
+                                    candidates.setdefault(ip, set()).add(domain)
                     for domain, reserve_ips in RESERVE_DNS.items():
                         for ip in reserve_ips:
                             if ip not in excluded:
                                 sources.setdefault(ip, {})["Резервный DNS"] = None
                                 if candidates.get(ip) is not TARGETS:
                                     candidates.setdefault(ip, set()).add(domain)
-                scan_candidates(pool, curl, candidates, results, args.timeout, args.verbose, interface)
+                scan_candidates(pool, curl, candidates, results, timeout, verbose, interface)
                 results = confirm_winner(
-                    pool, curl, results, args.timeout, args.verbose, interface,
+                    pool, curl, results, timeout, verbose, interface,
                     speed_map=speed_map, measure_speed=measure_speed,
                 )
                 best, _ = best_ip(results, speed_map)
                 if can_finish_early(results, best):
                     break
-                if index == 0:
-                    print("Поиск     · открытые списки…", flush=True)
             if unavailable:
                 print(f"Источники · недоступно: {unavailable}", flush=True)
 
     code = finish_search(
-        curl, results, sources, should_apply, args.verbose,
-        timeout=args.timeout, interface=interface, speed_map=speed_map, measure_speed=measure_speed,
+        curl, results, sources, should_apply, verbose,
+        timeout=timeout, interface=interface, speed_map=speed_map, measure_speed=measure_speed,
+    )
+    if not no_zapret and (update_zapret or should_apply):
+        update_zapret_list(curl, powershell, zapret_dir, prompt_if_missing=update_zapret, verbose=verbose)
+    return code
+
+
+def interactive_menu(curl, powershell, *, no_remote_config=False, verbose=False):
+    while True:
+        cfg = load_user_config()
+        saved_zapret = cfg.get("zapret_dir") or "не задана (автопоиск)"
+        print("\n==================================================")
+        print(f"  Spotify IP Search v{VERSION}  |  Меню управления")
+        print("==================================================")
+        print("  1. Найти лучший IP и применить (hosts + кэш + Zapret)")
+        print("  2. Проверить доступные IP без записи (preview)")
+        print("  3. Проверить конкретный IP вручную")
+        print("  4. Обновить list-general.txt в Zapret")
+        print(f"  5. Выбрать папку Zapret ({saved_zapret})")
+        print("  6. Очистить веб-кэш Spotify и кэш DNS")
+        print("  7. Показать текущие записи Spotify в hosts")
+        print("  8. Удалить записи Spotify из hosts (откат)")
+        print("  0. Выход")
+        print("==================================================")
+        try:
+            choice = input("Выберите действие [0-8]: ").strip()
+        except (EOFError, KeyboardInterrupt):
+            return 0
+        print()
+        if choice == "0":
+            return 0
+        if choice == "1":
+            run_search_workflow(
+                curl, powershell, should_apply=True, no_remote_config=no_remote_config, verbose=verbose,
+            )
+        elif choice == "2":
+            run_search_workflow(
+                curl, powershell, should_apply=False, no_remote_config=no_remote_config, verbose=True, no_zapret=True,
+            )
+        elif choice == "3":
+            try:
+                raw_ip = input("Введите IPv4 для проверки: ").strip()
+            except (EOFError, KeyboardInterrupt):
+                continue
+            ip = public_ipv4(raw_ip)
+            if not ip:
+                print("Ошибка: ожидается корректный публичный IPv4.")
+            else:
+                run_search_workflow(
+                    curl, powershell, should_apply=False, selected_ip=ip,
+                    no_remote_config=no_remote_config, verbose=True, no_zapret=True,
+                )
+        elif choice == "4":
+            load_sources_config(curl, use_remote=not no_remote_config, verbose=verbose)
+            update_zapret_list(curl, powershell, prompt_if_missing=True, verbose=True)
+        elif choice == "5":
+            resolved = pick_zapret_folder(powershell)
+            if resolved:
+                cfg["zapret_dir"] = str(resolved[0])
+                save_user_config(cfg)
+                print(f"Zapret    · папка сохранена: {resolved[0]}")
+            else:
+                print("Zapret    · папка не выбрана или в ней нет list-general.txt.")
+        elif choice == "6":
+            clear_cache_and_dns()
+        elif choice == "7":
+            show_current_hosts()
+        elif choice == "8":
+            restore_hosts()
+        else:
+            print("Неверный выбор. Введите цифру от 0 до 8.")
+
+
+def main():
+    setup_console()
+    raw_args = sys.argv[1:]
+    if len(raw_args) >= 1 and raw_args[0] == "--write-hosts":
+        return write_hosts_child(raw_args[1:], restore=False)
+    if len(raw_args) >= 1 and raw_args[0] == "--write-hosts-restore":
+        return write_hosts_child([], restore=True)
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--version", action="version", version=VERSION)
+    parser.add_argument("--menu", action="store_true", help="открыть интерактивное меню управления")
+    parser.add_argument("--dns-only", action="store_true", help="пропустить списки адресов и обсуждения на GitHub")
+    parser.add_argument("--exclude", metavar="IP", action="append", default=[],
+                        help="пропустить старый IPv4 (можно указать несколько раз)")
+    parser.add_argument("--check-ip", metavar="IP", help="проверить один IPv4 на всех доменах Spotify")
+    parser.add_argument("--apply", action="store_true", help="обновить hosts и очистить веб-кэш Spotify и DNS")
+    parser.add_argument("--preview", action="store_true", help="показать результат без записи в hosts")
+    parser.add_argument("--restore", action="store_true", help="удалить записи Spotify из hosts и сбросить DNS")
+    parser.add_argument("--clear-cache", action="store_true", help="очистить только веб-кэш Spotify и сбросить DNS")
+    parser.add_argument("--show-hosts", action="store_true", help="показать текущие записи Spotify в файле hosts")
+    parser.add_argument("--update-zapret", action="store_true", help="обновить list-general.txt в папке zapret")
+    parser.add_argument("--zapret-only", action="store_true", help="только обновить list-general.txt в папке zapret")
+    parser.add_argument("--zapret-dir", metavar="PATH", help="указать путь к папке zapret или файлу list-general.txt")
+    parser.add_argument("--no-zapret", action="store_true", help="не обновлять list-general.txt в zapret")
+    parser.add_argument("--ignore-tunnel", action="store_true", help="проверять через текущий маршрут без обхода TUN")
+    parser.add_argument("--no-remote-config", action="store_true", help="не загружать обновлённый sources.json с GitHub")
+    parser.add_argument("--no-speed-test", action="store_true", help="пропустить замер скорости загрузки на финалистах")
+    parser.add_argument("--verbose", action="store_true", help="показать результат каждого запроса")
+    parser.add_argument("--no-pause", action="store_true", help="не ждать нажатия Enter перед выходом")
+    parser.add_argument("--timeout", type=int, choices=range(2, 16), metavar="2–15", default=5,
+                        help="лимит на одну HTTPS-проверку в секундах (по умолчанию 5)")
+    args = parser.parse_args(raw_args)
+
+    if args.apply and args.preview:
+        parser.error("флаги --apply и --preview нельзя указывать вместе")
+    if args.update_zapret and args.no_zapret:
+        parser.error("флаги --update-zapret и --no-zapret нельзя указывать вместе")
+
+    curl = shutil.which("curl.exe") or shutil.which("curl")
+    powershell = shutil.which("powershell.exe")
+    if not curl or not powershell:
+        parser.exit(2, "Для запуска нужны curl.exe и Windows PowerShell.\n")
+
+    if args.menu:
+        return interactive_menu(curl, powershell, no_remote_config=args.no_remote_config, verbose=args.verbose)
+
+    if args.show_hosts:
+        return show_current_hosts()
+
+    if args.clear_cache:
+        return clear_cache_and_dns()
+
+    if args.restore:
+        code = restore_hosts()
+        if len(raw_args) == 0 and not args.no_pause:
+            pause_at_exit()
+        return code
+
+    if args.zapret_only:
+        load_sources_config(curl, use_remote=not args.no_remote_config, verbose=args.verbose)
+        return update_zapret_list(
+            curl, powershell, args.zapret_dir, prompt_if_missing=True, verbose=args.verbose,
+        )
+
+    excluded = {public_ipv4(ip) for ip in args.exclude}
+    if None in excluded:
+        parser.error("--exclude ожидает публичный IPv4")
+
+    selected_ip = public_ipv4(args.check_ip) if args.check_ip is not None else None
+    if args.check_ip is not None and (selected_ip is None or selected_ip in excluded):
+        parser.error("--check-ip ожидает публичный IPv4, которого нет в --exclude")
+
+    should_apply = not args.preview and (args.apply or len(raw_args) == 0)
+    code = run_search_workflow(
+        curl, powershell,
+        should_apply=should_apply,
+        dns_only=args.dns_only,
+        excluded=excluded,
+        selected_ip=selected_ip,
+        ignore_tunnel=args.ignore_tunnel,
+        no_remote_config=args.no_remote_config,
+        no_speed_test=args.no_speed_test,
+        verbose=args.verbose,
+        timeout=args.timeout,
+        update_zapret=args.update_zapret,
+        no_zapret=args.no_zapret,
+        zapret_dir=args.zapret_dir,
     )
     if len(raw_args) == 0 and not args.no_pause:
         pause_at_exit()
